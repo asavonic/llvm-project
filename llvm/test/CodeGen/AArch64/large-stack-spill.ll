@@ -50,62 +50,63 @@ define dso_local i32 @value(i64 noundef %b1, i64 noundef %b2) {
 ; CHECK-NEXT:    .cfi_offset w29, -96
 ; CHECK-NEXT:    adrp x10, .L_MergedGlobals
 ; CHECK-NEXT:    add x10, x10, :lo12:.L_MergedGlobals
-; CHECK-NEXT:    str x0, [sp, #1808] // 8-byte Spill
+; CHECK-NEXT:    add x2, sp, #1808
 ; CHECK-NEXT:    ldp x3, x4, [x10, #88]
-; CHECK-NEXT:    str x1, [sp, #1816] // 8-byte Spill
+; CHECK-NEXT:    stp x0, x1, [x2] // 16-byte Folded Spill
 ; CHECK-NEXT:    ldp x9, x13, [x10, #8]
-; CHECK-NEXT:    fmov s1, #10.00000000
+; CHECK-NEXT:    ldr s0, [x10]
 ; CHECK-NEXT:    ldp x0, x16, [x10, #24]
-; CHECK-NEXT:    fmov s2, #-1.00000000
+; CHECK-NEXT:    fmov s1, #10.00000000
 ; CHECK-NEXT:    lsl x11, x4, #12
 ; CHECK-NEXT:    ldp x14, x15, [x10, #56]
 ; CHECK-NEXT:    str x9, [sp, #1536] // 8-byte Spill
-; CHECK-NEXT:    ldr s0, [x10]
-; CHECK-NEXT:    fmov s3, #20.00000000
+; CHECK-NEXT:    ldp x1, x2, [x10, #40]
 ; CHECK-NEXT:    str x11, [sp, #1712] // 8-byte Spill
 ; CHECK-NEXT:    lsl x11, x4, #15
-; CHECK-NEXT:    fmov s4, #5.00000000
-; CHECK-NEXT:    ldp x1, x2, [x10, #40]
 ; CHECK-NEXT:    scvtf s0, s0
+; CHECK-NEXT:    ldp x10, x5, [x10, #72]
+; CHECK-NEXT:    add x12, sp, #1560
 ; CHECK-NEXT:    str x11, [sp, #1704] // 8-byte Spill
 ; CHECK-NEXT:    lsl x11, x9, #1
+; CHECK-NEXT:    fmov s2, #-1.00000000
+; CHECK-NEXT:    fmov s3, #20.00000000
+; CHECK-NEXT:    fmov s4, #5.00000000
 ; CHECK-NEXT:    mov w8, wzr
-; CHECK-NEXT:    ldp x10, x5, [x10, #72]
-; CHECK-NEXT:    str x16, [sp, #1776] // 8-byte Spill
 ; CHECK-NEXT:    str x11, [sp, #1696] // 8-byte Spill
 ; CHECK-NEXT:    lsl x11, x9, #2
 ; CHECK-NEXT:    fdiv s0, s0, s1
+; CHECK-NEXT:    add x6, sp, #1720
+; CHECK-NEXT:    stp x10, x5, [x6] // 16-byte Folded Spill
 ; CHECK-NEXT:    fmov s1, #1.00000000
-; CHECK-NEXT:    str x14, [sp, #1792] // 8-byte Spill
 ; CHECK-NEXT:    str x11, [sp, #1688] // 8-byte Spill
 ; CHECK-NEXT:    lsl x11, x9, #3
-; CHECK-NEXT:    str x10, [sp, #1720] // 8-byte Spill
+; CHECK-NEXT:    add x6, sp, #1776
+; CHECK-NEXT:    stp x16, x15, [x6] // 16-byte Folded Spill
 ; CHECK-NEXT:    str x11, [sp, #1680] // 8-byte Spill
 ; CHECK-NEXT:    lsl x11, x9, #4
-; CHECK-NEXT:    str x5, [sp, #1728] // 8-byte Spill
+; CHECK-NEXT:    add x6, sp, #1792
+; CHECK-NEXT:    stp x14, x13, [x6] // 16-byte Folded Spill
 ; CHECK-NEXT:    str x11, [sp, #1672] // 8-byte Spill
 ; CHECK-NEXT:    lsl x11, x9, #5
-; CHECK-NEXT:    str x13, [sp, #1800] // 8-byte Spill
 ; CHECK-NEXT:    str x11, [sp, #1664] // 8-byte Spill
 ; CHECK-NEXT:    lsl x11, x9, #6
-; CHECK-NEXT:    str x1, [sp, #1760] // 8-byte Spill
 ; CHECK-NEXT:    str x11, [sp, #1656] // 8-byte Spill
 ; CHECK-NEXT:    lsl x11, x9, #7
-; CHECK-NEXT:    str x15, [sp, #1784] // 8-byte Spill
+; CHECK-NEXT:    add x6, sp, #1760
+; CHECK-NEXT:    stp x1, x0, [x6] // 16-byte Folded Spill
 ; CHECK-NEXT:    str x11, [sp, #1648] // 8-byte Spill
 ; CHECK-NEXT:    lsl x11, x9, #8
-; CHECK-NEXT:    str x3, [sp, #1744] // 8-byte Spill
 ; CHECK-NEXT:    str x11, [sp, #1640] // 8-byte Spill
 ; CHECK-NEXT:    lsl x11, x9, #9
-; CHECK-NEXT:    str x0, [sp, #1768] // 8-byte Spill
+; CHECK-NEXT:    add x6, sp, #1744
+; CHECK-NEXT:    stp x3, x2, [x6] // 16-byte Folded Spill
 ; CHECK-NEXT:    str x11, [sp, #1632] // 8-byte Spill
 ; CHECK-NEXT:    lsl x11, x9, #10
-; CHECK-NEXT:    str x2, [sp, #1752] // 8-byte Spill
 ; CHECK-NEXT:    str x11, [sp, #1624] // 8-byte Spill
 ; CHECK-NEXT:    lsl x11, x9, #11
-; CHECK-NEXT:    str x4, [sp, #1736] // 8-byte Spill
 ; CHECK-NEXT:    str x11, [sp, #1616] // 8-byte Spill
 ; CHECK-NEXT:    lsl x11, x9, #12
+; CHECK-NEXT:    str x4, [sp, #1736] // 8-byte Spill
 ; CHECK-NEXT:    str x11, [sp, #1608] // 8-byte Spill
 ; CHECK-NEXT:    lsl x11, x9, #13
 ; CHECK-NEXT:    str x11, [sp, #1600] // 8-byte Spill
@@ -118,14 +119,13 @@ define dso_local i32 @value(i64 noundef %b1, i64 noundef %b2) {
 ; CHECK-NEXT:    lsl x11, x9, #17
 ; CHECK-NEXT:    str x11, [sp, #1568] // 8-byte Spill
 ; CHECK-NEXT:    lsl x11, x9, #18
-; CHECK-NEXT:    ldr x12, [sp, #1568] // 8-byte Reload
 ; CHECK-NEXT:    str x11, [sp, #1560] // 8-byte Spill
 ; CHECK-NEXT:    lsl x11, x9, #19
 ; CHECK-NEXT:    lsl x9, x9, #20
-; CHECK-NEXT:    ldr x17, [sp, #1560] // 8-byte Reload
-; CHECK-NEXT:    str x9, [sp, #1544] // 8-byte Spill
+; CHECK-NEXT:    ldp x17, x12, [x12] // 16-byte Folded Reload
+; CHECK-NEXT:    add x6, sp, #1544
+; CHECK-NEXT:    stp x9, x11, [x6] // 16-byte Folded Spill
 ; CHECK-NEXT:    lsl x9, x16, #1
-; CHECK-NEXT:    str x11, [sp, #1552] // 8-byte Spill
 ; CHECK-NEXT:    lsl x11, x0, #12
 ; CHECK-NEXT:    str x9, [sp, #1528] // 8-byte Spill
 ; CHECK-NEXT:    lsl x9, x16, #2
@@ -483,34 +483,35 @@ define dso_local i32 @value(i64 noundef %b1, i64 noundef %b2) {
 ; CHECK-NEXT:    // =>This Inner Loop Header: Depth=1
 ; CHECK-NEXT:    ands w2, w10, #0x1
 ; CHECK-NEXT:    scvtf s7, w8
-; CHECK-NEXT:    ldr x10, [sp, #1816] // 8-byte Reload
+; CHECK-NEXT:    add x10, sp, #1808
 ; CHECK-NEXT:    fcsel s6, s2, s1, ne
-; CHECK-NEXT:    ldr x14, [sp, #1808] // 8-byte Reload
-; CHECK-NEXT:    ldr x0, [sp, #1536] // 8-byte Reload
-; CHECK-NEXT:    ldr x16, [sp, #1696] // 8-byte Reload
-; CHECK-NEXT:    ldr x4, [sp, #1688] // 8-byte Reload
-; CHECK-NEXT:    ldr x5, [sp, #1680] // 8-byte Reload
+; CHECK-NEXT:    ldp x14, x10, [x10] // 16-byte Folded Reload
+; CHECK-NEXT:    add x0, sp, #1536
+; CHECK-NEXT:    ldp x0, x9, [x0] // 16-byte Folded Reload
+; CHECK-NEXT:    add x1, sp, #1688
+; CHECK-NEXT:    add x5, sp, #1672
+; CHECK-NEXT:    ldp x4, x16, [x1] // 16-byte Folded Reload
+; CHECK-NEXT:    add x20, sp, #1656
+; CHECK-NEXT:    fadd s6, s0, s6
 ; CHECK-NEXT:    csel x3, x14, x10, ne
 ; CHECK-NEXT:    csel x10, x10, x14, ne
-; CHECK-NEXT:    ldr x19, [sp, #1672] // 8-byte Reload
-; CHECK-NEXT:    fadd s6, s0, s6
 ; CHECK-NEXT:    bics xzr, x0, x3
-; CHECK-NEXT:    ldr x20, [sp, #1664] // 8-byte Reload
-; CHECK-NEXT:    ldr x21, [sp, #1656] // 8-byte Reload
-; CHECK-NEXT:    ldr x22, [sp, #1648] // 8-byte Reload
-; CHECK-NEXT:    ldr x23, [sp, #1640] // 8-byte Reload
-; CHECK-NEXT:    ldr x24, [sp, #1632] // 8-byte Reload
-; CHECK-NEXT:    ldr x25, [sp, #1624] // 8-byte Reload
-; CHECK-NEXT:    ldr x26, [sp, #1616] // 8-byte Reload
-; CHECK-NEXT:    ldr x27, [sp, #1608] // 8-byte Reload
-; CHECK-NEXT:    ldr x28, [sp, #1600] // 8-byte Reload
-; CHECK-NEXT:    ldr x29, [sp, #1592] // 8-byte Reload
+; CHECK-NEXT:    ldp x19, x5, [x5] // 16-byte Folded Reload
+; CHECK-NEXT:    ldp x21, x20, [x20] // 16-byte Folded Reload
+; CHECK-NEXT:    add x22, sp, #1640
+; CHECK-NEXT:    ldp x23, x22, [x22] // 16-byte Folded Reload
+; CHECK-NEXT:    add x24, sp, #1624
 ; CHECK-NEXT:    fmadd s7, s6, s5, s7
-; CHECK-NEXT:    ldr x30, [sp, #1584] // 8-byte Reload
-; CHECK-NEXT:    ldr x11, [sp, #1576] // 8-byte Reload
-; CHECK-NEXT:    ldr x9, [sp, #1544] // 8-byte Reload
+; CHECK-NEXT:    ldp x25, x24, [x24] // 16-byte Folded Reload
+; CHECK-NEXT:    add x26, sp, #1608
+; CHECK-NEXT:    add x28, sp, #1592
+; CHECK-NEXT:    add x30, sp, #1576
+; CHECK-NEXT:    ldp x27, x26, [x26] // 16-byte Folded Reload
+; CHECK-NEXT:    ldp x29, x28, [x28] // 16-byte Folded Reload
 ; CHECK-NEXT:    ldr x14, [sp, #1776] // 8-byte Reload
 ; CHECK-NEXT:    fcvtzs w13, s7
+; CHECK-NEXT:    ldp x11, x30, [x30] // 16-byte Folded Reload
+; CHECK-NEXT:    add x1, sp, #1520
 ; CHECK-NEXT:    csel w8, w13, w8, eq
 ; CHECK-NEXT:    bics xzr, x16, x3
 ; CHECK-NEXT:    scvtf s7, w8
@@ -613,133 +614,133 @@ define dso_local i32 @value(i64 noundef %b1, i64 noundef %b2) {
 ; CHECK-NEXT:    fcvtzs w13, s7
 ; CHECK-NEXT:    csel w8, w13, w8, eq
 ; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1528] // 8-byte Reload
+; CHECK-NEXT:    scvtf s7, w8
+; CHECK-NEXT:    ldp x14, x15, [x1] // 16-byte Folded Reload
+; CHECK-NEXT:    add x1, sp, #1504
+; CHECK-NEXT:    fmadd s7, s6, s5, s7
+; CHECK-NEXT:    fcvtzs w13, s7
+; CHECK-NEXT:    csel w8, w13, w8, eq
+; CHECK-NEXT:    bics xzr, x15, x3
 ; CHECK-NEXT:    scvtf s7, w8
 ; CHECK-NEXT:    fmadd s7, s6, s5, s7
 ; CHECK-NEXT:    fcvtzs w13, s7
 ; CHECK-NEXT:    csel w8, w13, w8, eq
 ; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1520] // 8-byte Reload
+; CHECK-NEXT:    scvtf s7, w8
+; CHECK-NEXT:    ldp x14, x15, [x1] // 16-byte Folded Reload
+; CHECK-NEXT:    add x1, sp, #1488
+; CHECK-NEXT:    fmadd s7, s6, s5, s7
+; CHECK-NEXT:    fcvtzs w13, s7
+; CHECK-NEXT:    csel w8, w13, w8, eq
+; CHECK-NEXT:    bics xzr, x15, x3
 ; CHECK-NEXT:    scvtf s7, w8
 ; CHECK-NEXT:    fmadd s7, s6, s5, s7
 ; CHECK-NEXT:    fcvtzs w13, s7
 ; CHECK-NEXT:    csel w8, w13, w8, eq
 ; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1512] // 8-byte Reload
+; CHECK-NEXT:    scvtf s7, w8
+; CHECK-NEXT:    ldp x14, x15, [x1] // 16-byte Folded Reload
+; CHECK-NEXT:    add x1, sp, #1472
+; CHECK-NEXT:    fmadd s7, s6, s5, s7
+; CHECK-NEXT:    fcvtzs w13, s7
+; CHECK-NEXT:    csel w8, w13, w8, eq
+; CHECK-NEXT:    bics xzr, x15, x3
 ; CHECK-NEXT:    scvtf s7, w8
 ; CHECK-NEXT:    fmadd s7, s6, s5, s7
 ; CHECK-NEXT:    fcvtzs w13, s7
 ; CHECK-NEXT:    csel w8, w13, w8, eq
 ; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1504] // 8-byte Reload
+; CHECK-NEXT:    scvtf s7, w8
+; CHECK-NEXT:    ldp x14, x15, [x1] // 16-byte Folded Reload
+; CHECK-NEXT:    add x1, sp, #1456
+; CHECK-NEXT:    fmadd s7, s6, s5, s7
+; CHECK-NEXT:    fcvtzs w13, s7
+; CHECK-NEXT:    csel w8, w13, w8, eq
+; CHECK-NEXT:    bics xzr, x15, x3
 ; CHECK-NEXT:    scvtf s7, w8
 ; CHECK-NEXT:    fmadd s7, s6, s5, s7
 ; CHECK-NEXT:    fcvtzs w13, s7
 ; CHECK-NEXT:    csel w8, w13, w8, eq
 ; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1496] // 8-byte Reload
+; CHECK-NEXT:    scvtf s7, w8
+; CHECK-NEXT:    ldp x14, x15, [x1] // 16-byte Folded Reload
+; CHECK-NEXT:    add x1, sp, #1440
+; CHECK-NEXT:    fmadd s7, s6, s5, s7
+; CHECK-NEXT:    fcvtzs w13, s7
+; CHECK-NEXT:    csel w8, w13, w8, eq
+; CHECK-NEXT:    bics xzr, x15, x3
 ; CHECK-NEXT:    scvtf s7, w8
 ; CHECK-NEXT:    fmadd s7, s6, s5, s7
 ; CHECK-NEXT:    fcvtzs w13, s7
 ; CHECK-NEXT:    csel w8, w13, w8, eq
 ; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1488] // 8-byte Reload
+; CHECK-NEXT:    scvtf s7, w8
+; CHECK-NEXT:    ldp x14, x15, [x1] // 16-byte Folded Reload
+; CHECK-NEXT:    add x1, sp, #1424
+; CHECK-NEXT:    fmadd s7, s6, s5, s7
+; CHECK-NEXT:    fcvtzs w13, s7
+; CHECK-NEXT:    csel w8, w13, w8, eq
+; CHECK-NEXT:    bics xzr, x15, x3
 ; CHECK-NEXT:    scvtf s7, w8
 ; CHECK-NEXT:    fmadd s7, s6, s5, s7
 ; CHECK-NEXT:    fcvtzs w13, s7
 ; CHECK-NEXT:    csel w8, w13, w8, eq
 ; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1480] // 8-byte Reload
+; CHECK-NEXT:    scvtf s7, w8
+; CHECK-NEXT:    ldp x14, x15, [x1] // 16-byte Folded Reload
+; CHECK-NEXT:    add x1, sp, #1408
+; CHECK-NEXT:    fmadd s7, s6, s5, s7
+; CHECK-NEXT:    fcvtzs w13, s7
+; CHECK-NEXT:    csel w8, w13, w8, eq
+; CHECK-NEXT:    bics xzr, x15, x3
 ; CHECK-NEXT:    scvtf s7, w8
 ; CHECK-NEXT:    fmadd s7, s6, s5, s7
 ; CHECK-NEXT:    fcvtzs w13, s7
 ; CHECK-NEXT:    csel w8, w13, w8, eq
 ; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1472] // 8-byte Reload
+; CHECK-NEXT:    scvtf s7, w8
+; CHECK-NEXT:    ldp x14, x15, [x1] // 16-byte Folded Reload
+; CHECK-NEXT:    add x1, sp, #1392
+; CHECK-NEXT:    fmadd s7, s6, s5, s7
+; CHECK-NEXT:    fcvtzs w13, s7
+; CHECK-NEXT:    csel w8, w13, w8, eq
+; CHECK-NEXT:    bics xzr, x15, x3
 ; CHECK-NEXT:    scvtf s7, w8
 ; CHECK-NEXT:    fmadd s7, s6, s5, s7
 ; CHECK-NEXT:    fcvtzs w13, s7
 ; CHECK-NEXT:    csel w8, w13, w8, eq
 ; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1464] // 8-byte Reload
+; CHECK-NEXT:    scvtf s7, w8
+; CHECK-NEXT:    ldp x14, x15, [x1] // 16-byte Folded Reload
+; CHECK-NEXT:    add x1, sp, #1376
+; CHECK-NEXT:    fmadd s7, s6, s5, s7
+; CHECK-NEXT:    fcvtzs w13, s7
+; CHECK-NEXT:    csel w8, w13, w8, eq
+; CHECK-NEXT:    bics xzr, x15, x3
 ; CHECK-NEXT:    scvtf s7, w8
 ; CHECK-NEXT:    fmadd s7, s6, s5, s7
 ; CHECK-NEXT:    fcvtzs w13, s7
 ; CHECK-NEXT:    csel w8, w13, w8, eq
 ; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1456] // 8-byte Reload
+; CHECK-NEXT:    scvtf s7, w8
+; CHECK-NEXT:    ldp x14, x15, [x1] // 16-byte Folded Reload
+; CHECK-NEXT:    add x1, sp, #1360
+; CHECK-NEXT:    fmadd s7, s6, s5, s7
+; CHECK-NEXT:    fcvtzs w13, s7
+; CHECK-NEXT:    csel w8, w13, w8, eq
+; CHECK-NEXT:    bics xzr, x15, x3
 ; CHECK-NEXT:    scvtf s7, w8
 ; CHECK-NEXT:    fmadd s7, s6, s5, s7
 ; CHECK-NEXT:    fcvtzs w13, s7
 ; CHECK-NEXT:    csel w8, w13, w8, eq
 ; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1448] // 8-byte Reload
 ; CHECK-NEXT:    scvtf s7, w8
+; CHECK-NEXT:    ldp x14, x15, [x1] // 16-byte Folded Reload
+; CHECK-NEXT:    add x1, sp, #1336
 ; CHECK-NEXT:    fmadd s7, s6, s5, s7
 ; CHECK-NEXT:    fcvtzs w13, s7
 ; CHECK-NEXT:    csel w8, w13, w8, eq
-; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1440] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w8
-; CHECK-NEXT:    fmadd s7, s6, s5, s7
-; CHECK-NEXT:    fcvtzs w13, s7
-; CHECK-NEXT:    csel w8, w13, w8, eq
-; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1432] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w8
-; CHECK-NEXT:    fmadd s7, s6, s5, s7
-; CHECK-NEXT:    fcvtzs w13, s7
-; CHECK-NEXT:    csel w8, w13, w8, eq
-; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1424] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w8
-; CHECK-NEXT:    fmadd s7, s6, s5, s7
-; CHECK-NEXT:    fcvtzs w13, s7
-; CHECK-NEXT:    csel w8, w13, w8, eq
-; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1416] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w8
-; CHECK-NEXT:    fmadd s7, s6, s5, s7
-; CHECK-NEXT:    fcvtzs w13, s7
-; CHECK-NEXT:    csel w8, w13, w8, eq
-; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1408] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w8
-; CHECK-NEXT:    fmadd s7, s6, s5, s7
-; CHECK-NEXT:    fcvtzs w13, s7
-; CHECK-NEXT:    csel w8, w13, w8, eq
-; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1400] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w8
-; CHECK-NEXT:    fmadd s7, s6, s5, s7
-; CHECK-NEXT:    fcvtzs w13, s7
-; CHECK-NEXT:    csel w8, w13, w8, eq
-; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1392] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w8
-; CHECK-NEXT:    fmadd s7, s6, s5, s7
-; CHECK-NEXT:    fcvtzs w13, s7
-; CHECK-NEXT:    csel w8, w13, w8, eq
-; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1384] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w8
-; CHECK-NEXT:    fmadd s7, s6, s5, s7
-; CHECK-NEXT:    fcvtzs w13, s7
-; CHECK-NEXT:    csel w8, w13, w8, eq
-; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1376] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w8
-; CHECK-NEXT:    fmadd s7, s6, s5, s7
-; CHECK-NEXT:    fcvtzs w13, s7
-; CHECK-NEXT:    csel w8, w13, w8, eq
-; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1368] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w8
-; CHECK-NEXT:    fmadd s7, s6, s5, s7
-; CHECK-NEXT:    fcvtzs w13, s7
-; CHECK-NEXT:    csel w8, w13, w8, eq
-; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1360] // 8-byte Reload
+; CHECK-NEXT:    bics xzr, x15, x3
 ; CHECK-NEXT:    scvtf s7, w8
 ; CHECK-NEXT:    fmadd s7, s6, s5, s7
 ; CHECK-NEXT:    fcvtzs w13, s7
@@ -757,61 +758,61 @@ define dso_local i32 @value(i64 noundef %b1, i64 noundef %b2) {
 ; CHECK-NEXT:    fcvtzs w13, s7
 ; CHECK-NEXT:    csel w8, w13, w8, eq
 ; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1344] // 8-byte Reload
+; CHECK-NEXT:    scvtf s7, w8
+; CHECK-NEXT:    ldp x14, x15, [x1] // 16-byte Folded Reload
+; CHECK-NEXT:    add x1, sp, #1320
+; CHECK-NEXT:    fmadd s7, s6, s5, s7
+; CHECK-NEXT:    fcvtzs w13, s7
+; CHECK-NEXT:    csel w8, w13, w8, eq
+; CHECK-NEXT:    bics xzr, x15, x3
 ; CHECK-NEXT:    scvtf s7, w8
 ; CHECK-NEXT:    fmadd s7, s6, s5, s7
 ; CHECK-NEXT:    fcvtzs w13, s7
 ; CHECK-NEXT:    csel w8, w13, w8, eq
 ; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1336] // 8-byte Reload
+; CHECK-NEXT:    scvtf s7, w8
+; CHECK-NEXT:    ldp x14, x15, [x1] // 16-byte Folded Reload
+; CHECK-NEXT:    add x1, sp, #1304
+; CHECK-NEXT:    fmadd s7, s6, s5, s7
+; CHECK-NEXT:    fcvtzs w13, s7
+; CHECK-NEXT:    csel w8, w13, w8, eq
+; CHECK-NEXT:    bics xzr, x15, x3
 ; CHECK-NEXT:    scvtf s7, w8
 ; CHECK-NEXT:    fmadd s7, s6, s5, s7
 ; CHECK-NEXT:    fcvtzs w13, s7
 ; CHECK-NEXT:    csel w8, w13, w8, eq
 ; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1328] // 8-byte Reload
+; CHECK-NEXT:    scvtf s7, w8
+; CHECK-NEXT:    ldp x14, x15, [x1] // 16-byte Folded Reload
+; CHECK-NEXT:    add x1, sp, #1288
+; CHECK-NEXT:    fmadd s7, s6, s5, s7
+; CHECK-NEXT:    fcvtzs w13, s7
+; CHECK-NEXT:    csel w8, w13, w8, eq
+; CHECK-NEXT:    bics xzr, x15, x3
 ; CHECK-NEXT:    scvtf s7, w8
 ; CHECK-NEXT:    fmadd s7, s6, s5, s7
 ; CHECK-NEXT:    fcvtzs w13, s7
 ; CHECK-NEXT:    csel w8, w13, w8, eq
 ; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1320] // 8-byte Reload
+; CHECK-NEXT:    scvtf s7, w8
+; CHECK-NEXT:    ldp x14, x15, [x1] // 16-byte Folded Reload
+; CHECK-NEXT:    add x1, sp, #1272
+; CHECK-NEXT:    fmadd s7, s6, s5, s7
+; CHECK-NEXT:    fcvtzs w13, s7
+; CHECK-NEXT:    csel w8, w13, w8, eq
+; CHECK-NEXT:    bics xzr, x15, x3
 ; CHECK-NEXT:    scvtf s7, w8
 ; CHECK-NEXT:    fmadd s7, s6, s5, s7
 ; CHECK-NEXT:    fcvtzs w13, s7
 ; CHECK-NEXT:    csel w8, w13, w8, eq
 ; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1312] // 8-byte Reload
 ; CHECK-NEXT:    scvtf s7, w8
+; CHECK-NEXT:    ldp x14, x15, [x1] // 16-byte Folded Reload
+; CHECK-NEXT:    add x1, sp, #1248
 ; CHECK-NEXT:    fmadd s7, s6, s5, s7
 ; CHECK-NEXT:    fcvtzs w13, s7
 ; CHECK-NEXT:    csel w8, w13, w8, eq
-; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1304] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w8
-; CHECK-NEXT:    fmadd s7, s6, s5, s7
-; CHECK-NEXT:    fcvtzs w13, s7
-; CHECK-NEXT:    csel w8, w13, w8, eq
-; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1296] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w8
-; CHECK-NEXT:    fmadd s7, s6, s5, s7
-; CHECK-NEXT:    fcvtzs w13, s7
-; CHECK-NEXT:    csel w8, w13, w8, eq
-; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1288] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w8
-; CHECK-NEXT:    fmadd s7, s6, s5, s7
-; CHECK-NEXT:    fcvtzs w13, s7
-; CHECK-NEXT:    csel w8, w13, w8, eq
-; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1280] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w8
-; CHECK-NEXT:    fmadd s7, s6, s5, s7
-; CHECK-NEXT:    fcvtzs w13, s7
-; CHECK-NEXT:    csel w8, w13, w8, eq
-; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1272] // 8-byte Reload
+; CHECK-NEXT:    bics xzr, x15, x3
 ; CHECK-NEXT:    scvtf s7, w8
 ; CHECK-NEXT:    fmadd s7, s6, s5, s7
 ; CHECK-NEXT:    fcvtzs w13, s7
@@ -829,61 +830,60 @@ define dso_local i32 @value(i64 noundef %b1, i64 noundef %b2) {
 ; CHECK-NEXT:    fcvtzs w13, s7
 ; CHECK-NEXT:    csel w8, w13, w8, eq
 ; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1256] // 8-byte Reload
+; CHECK-NEXT:    scvtf s7, w8
+; CHECK-NEXT:    ldp x14, x15, [x1] // 16-byte Folded Reload
+; CHECK-NEXT:    add x1, sp, #1232
+; CHECK-NEXT:    fmadd s7, s6, s5, s7
+; CHECK-NEXT:    fcvtzs w13, s7
+; CHECK-NEXT:    csel w8, w13, w8, eq
+; CHECK-NEXT:    bics xzr, x15, x3
 ; CHECK-NEXT:    scvtf s7, w8
 ; CHECK-NEXT:    fmadd s7, s6, s5, s7
 ; CHECK-NEXT:    fcvtzs w13, s7
 ; CHECK-NEXT:    csel w8, w13, w8, eq
 ; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1248] // 8-byte Reload
+; CHECK-NEXT:    scvtf s7, w8
+; CHECK-NEXT:    ldp x14, x15, [x1] // 16-byte Folded Reload
+; CHECK-NEXT:    add x1, sp, #1216
+; CHECK-NEXT:    fmadd s7, s6, s5, s7
+; CHECK-NEXT:    fcvtzs w13, s7
+; CHECK-NEXT:    csel w8, w13, w8, eq
+; CHECK-NEXT:    bics xzr, x15, x3
 ; CHECK-NEXT:    scvtf s7, w8
 ; CHECK-NEXT:    fmadd s7, s6, s5, s7
 ; CHECK-NEXT:    fcvtzs w13, s7
 ; CHECK-NEXT:    csel w8, w13, w8, eq
 ; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1240] // 8-byte Reload
+; CHECK-NEXT:    scvtf s7, w8
+; CHECK-NEXT:    ldp x14, x15, [x1] // 16-byte Folded Reload
+; CHECK-NEXT:    add x1, sp, #1200
+; CHECK-NEXT:    fmadd s7, s6, s5, s7
+; CHECK-NEXT:    fcvtzs w13, s7
+; CHECK-NEXT:    csel w8, w13, w8, eq
+; CHECK-NEXT:    bics xzr, x15, x3
 ; CHECK-NEXT:    scvtf s7, w8
 ; CHECK-NEXT:    fmadd s7, s6, s5, s7
 ; CHECK-NEXT:    fcvtzs w13, s7
 ; CHECK-NEXT:    csel w8, w13, w8, eq
 ; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1232] // 8-byte Reload
+; CHECK-NEXT:    scvtf s7, w8
+; CHECK-NEXT:    ldp x14, x15, [x1] // 16-byte Folded Reload
+; CHECK-NEXT:    add x1, sp, #1184
+; CHECK-NEXT:    fmadd s7, s6, s5, s7
+; CHECK-NEXT:    fcvtzs w13, s7
+; CHECK-NEXT:    csel w8, w13, w8, eq
+; CHECK-NEXT:    bics xzr, x15, x3
 ; CHECK-NEXT:    scvtf s7, w8
 ; CHECK-NEXT:    fmadd s7, s6, s5, s7
 ; CHECK-NEXT:    fcvtzs w13, s7
 ; CHECK-NEXT:    csel w8, w13, w8, eq
 ; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1224] // 8-byte Reload
 ; CHECK-NEXT:    scvtf s7, w8
+; CHECK-NEXT:    ldp x14, x15, [x1] // 16-byte Folded Reload
 ; CHECK-NEXT:    fmadd s7, s6, s5, s7
 ; CHECK-NEXT:    fcvtzs w13, s7
 ; CHECK-NEXT:    csel w8, w13, w8, eq
-; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1216] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w8
-; CHECK-NEXT:    fmadd s7, s6, s5, s7
-; CHECK-NEXT:    fcvtzs w13, s7
-; CHECK-NEXT:    csel w8, w13, w8, eq
-; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1208] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w8
-; CHECK-NEXT:    fmadd s7, s6, s5, s7
-; CHECK-NEXT:    fcvtzs w13, s7
-; CHECK-NEXT:    csel w8, w13, w8, eq
-; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1200] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w8
-; CHECK-NEXT:    fmadd s7, s6, s5, s7
-; CHECK-NEXT:    fcvtzs w13, s7
-; CHECK-NEXT:    csel w8, w13, w8, eq
-; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1192] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w8
-; CHECK-NEXT:    fmadd s7, s6, s5, s7
-; CHECK-NEXT:    fcvtzs w13, s7
-; CHECK-NEXT:    csel w8, w13, w8, eq
-; CHECK-NEXT:    bics xzr, x14, x3
-; CHECK-NEXT:    ldr x14, [sp, #1184] // 8-byte Reload
+; CHECK-NEXT:    bics xzr, x15, x3
 ; CHECK-NEXT:    scvtf s7, w8
 ; CHECK-NEXT:    fmadd s7, s6, s5, s7
 ; CHECK-NEXT:    fcvtzs w13, s7
@@ -912,11 +912,8 @@ define dso_local i32 @value(i64 noundef %b1, i64 noundef %b2) {
 ; CHECK-NEXT:    scvtf s7, w13
 ; CHECK-NEXT:    bic x0, x14, x3
 ; CHECK-NEXT:    and x14, x16, x10
-; CHECK-NEXT:    ldr x16, [sp, #1144] // 8-byte Reload
 ; CHECK-NEXT:    orr x0, x0, x14
 ; CHECK-NEXT:    cmp x0, #0
-; CHECK-NEXT:    bic x7, x16, x3
-; CHECK-NEXT:    ldr x16, [sp, #1136] // 8-byte Reload
 ; CHECK-NEXT:    fmadd s7, s6, s3, s7
 ; CHECK-NEXT:    fcvtzs w15, s7
 ; CHECK-NEXT:    csel w15, w15, w13, eq
@@ -929,16 +926,19 @@ define dso_local i32 @value(i64 noundef %b1, i64 noundef %b2) {
 ; CHECK-NEXT:    fmadd s7, s6, s3, s7
 ; CHECK-NEXT:    fcvtzs w0, s7
 ; CHECK-NEXT:    csel w0, w0, w15, eq
-; CHECK-NEXT:    ldr x15, [sp, #1152] // 8-byte Reload
+; CHECK-NEXT:    add x15, sp, #1144
 ; CHECK-NEXT:    scvtf s7, w0
+; CHECK-NEXT:    ldp x16, x15, [x15] // 16-byte Folded Reload
 ; CHECK-NEXT:    bic x6, x15, x3
 ; CHECK-NEXT:    and x15, x5, x10
+; CHECK-NEXT:    bic x7, x16, x3
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
 ; CHECK-NEXT:    orr x6, x6, x15
+; CHECK-NEXT:    ldr x16, [sp, #1136] // 8-byte Reload
 ; CHECK-NEXT:    cmp x6, #0
 ; CHECK-NEXT:    and x6, x19, x10
-; CHECK-NEXT:    bic x19, x16, x3
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
 ; CHECK-NEXT:    orr x7, x7, x6
+; CHECK-NEXT:    bic x19, x16, x3
 ; CHECK-NEXT:    ldr x16, [sp, #1128] // 8-byte Reload
 ; CHECK-NEXT:    fcvtzs w1, s7
 ; CHECK-NEXT:    csel w0, w1, w0, eq
@@ -1077,7 +1077,6 @@ define dso_local i32 @value(i64 noundef %b1, i64 noundef %b2) {
 ; CHECK-NEXT:    and x10, x9, x10
 ; CHECK-NEXT:    scvtf s7, w16
 ; CHECK-NEXT:    orr x5, x5, x30
-; CHECK-NEXT:    ldr x9, [sp, #1008] // 8-byte Reload
 ; CHECK-NEXT:    cmp x5, #0
 ; CHECK-NEXT:    bic x5, x11, x3
 ; CHECK-NEXT:    orr x5, x5, x10
@@ -1091,327 +1090,328 @@ define dso_local i32 @value(i64 noundef %b1, i64 noundef %b2) {
 ; CHECK-NEXT:    fcvtzs w4, s7
 ; CHECK-NEXT:    csel w16, w4, w16, eq
 ; CHECK-NEXT:    bics xzr, x5, x3
+; CHECK-NEXT:    add x5, sp, #1000
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    ldp x9, x11, [x5] // 16-byte Folded Reload
+; CHECK-NEXT:    add x5, sp, #984
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x11, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x9, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    ldp x9, x11, [x5] // 16-byte Folded Reload
+; CHECK-NEXT:    add x5, sp, #968
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x11, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x9, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    ldp x9, x11, [x5] // 16-byte Folded Reload
+; CHECK-NEXT:    add x5, sp, #952
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x11, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x9, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    ldp x9, x11, [x5] // 16-byte Folded Reload
+; CHECK-NEXT:    add x5, sp, #936
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x11, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x9, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    ldp x9, x11, [x5] // 16-byte Folded Reload
+; CHECK-NEXT:    add x5, sp, #920
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x11, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x9, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    ldp x9, x11, [x5] // 16-byte Folded Reload
+; CHECK-NEXT:    add x5, sp, #904
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x11, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x9, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    ldp x9, x11, [x5] // 16-byte Folded Reload
+; CHECK-NEXT:    add x5, sp, #888
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x11, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x9, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    ldp x9, x11, [x5] // 16-byte Folded Reload
+; CHECK-NEXT:    add x5, sp, #872
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x11, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x9, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    ldp x9, x11, [x5] // 16-byte Folded Reload
+; CHECK-NEXT:    add x5, sp, #856
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x11, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x9, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    ldp x9, x11, [x5] // 16-byte Folded Reload
+; CHECK-NEXT:    add x5, sp, #840
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x11, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x9, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    ldp x9, x11, [x5] // 16-byte Folded Reload
+; CHECK-NEXT:    add x5, sp, #824
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x11, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x9, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    ldp x9, x11, [x5] // 16-byte Folded Reload
+; CHECK-NEXT:    add x5, sp, #808
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x11, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x9, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    ldp x9, x11, [x5] // 16-byte Folded Reload
+; CHECK-NEXT:    add x5, sp, #792
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x11, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x9, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    ldp x9, x11, [x5] // 16-byte Folded Reload
+; CHECK-NEXT:    add x5, sp, #776
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x11, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x9, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    ldp x9, x11, [x5] // 16-byte Folded Reload
 ; CHECK-NEXT:    ldr x5, [sp, #1784] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
 ; CHECK-NEXT:    fmadd s7, s6, s3, s7
 ; CHECK-NEXT:    fcvtzs w4, s7
 ; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #1000] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #992] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #984] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #976] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #968] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #960] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #952] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #944] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #936] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #928] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #920] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #912] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #904] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #896] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #888] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #880] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #872] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #864] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #856] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #848] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #840] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #832] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #824] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #816] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #808] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #800] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #792] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #784] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #776] // 8-byte Reload
+; CHECK-NEXT:    bics xzr, x11, x3
 ; CHECK-NEXT:    scvtf s7, w16
 ; CHECK-NEXT:    fmadd s7, s6, s3, s7
 ; CHECK-NEXT:    fcvtzs w4, s7
 ; CHECK-NEXT:    csel w16, w4, w16, eq
 ; CHECK-NEXT:    bics xzr, x5, x3
+; CHECK-NEXT:    add x5, sp, #760
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x9, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    ldp x9, x11, [x5] // 16-byte Folded Reload
+; CHECK-NEXT:    add x5, sp, #744
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x11, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x9, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    ldp x9, x11, [x5] // 16-byte Folded Reload
+; CHECK-NEXT:    add x5, sp, #728
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x11, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x9, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    ldp x9, x11, [x5] // 16-byte Folded Reload
+; CHECK-NEXT:    add x5, sp, #712
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x11, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x9, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    ldp x9, x11, [x5] // 16-byte Folded Reload
+; CHECK-NEXT:    add x5, sp, #696
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x11, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x9, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    ldp x9, x11, [x5] // 16-byte Folded Reload
 ; CHECK-NEXT:    ldr x5, [sp, #1744] // 8-byte Reload
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x11, x3
 ; CHECK-NEXT:    scvtf s7, w16
 ; CHECK-NEXT:    fmadd s7, s6, s3, s7
 ; CHECK-NEXT:    fcvtzs w4, s7
 ; CHECK-NEXT:    csel w16, w4, w16, eq
 ; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #768] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #760] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #752] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #744] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #736] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #728] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #720] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #712] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #704] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #696] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #688] // 8-byte Reload
 ; CHECK-NEXT:    scvtf s7, w16
 ; CHECK-NEXT:    fmadd s7, s6, s3, s7
 ; CHECK-NEXT:    fcvtzs w4, s7
 ; CHECK-NEXT:    csel w16, w4, w16, eq
 ; CHECK-NEXT:    bics xzr, x5, x3
+; CHECK-NEXT:    add x5, sp, #680
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    ldp x9, x11, [x5] // 16-byte Folded Reload
+; CHECK-NEXT:    add x5, sp, #664
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x11, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x9, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    ldp x9, x11, [x5] // 16-byte Folded Reload
+; CHECK-NEXT:    add x5, sp, #648
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x11, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x9, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    ldp x9, x11, [x5] // 16-byte Folded Reload
+; CHECK-NEXT:    add x5, sp, #632
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x11, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x9, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    ldp x9, x11, [x5] // 16-byte Folded Reload
+; CHECK-NEXT:    add x5, sp, #616
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x11, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x9, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    ldp x9, x11, [x5] // 16-byte Folded Reload
+; CHECK-NEXT:    add x5, sp, #600
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x11, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
+; CHECK-NEXT:    fcvtzs w4, s7
+; CHECK-NEXT:    csel w16, w4, w16, eq
+; CHECK-NEXT:    bics xzr, x9, x3
+; CHECK-NEXT:    scvtf s7, w16
+; CHECK-NEXT:    ldp x9, x11, [x5] // 16-byte Folded Reload
 ; CHECK-NEXT:    ldr x5, [sp, #1768] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
 ; CHECK-NEXT:    bic x5, x5, x3
+; CHECK-NEXT:    fmadd s7, s6, s3, s7
 ; CHECK-NEXT:    orr x8, x5, x8
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
 ; CHECK-NEXT:    fcvtzs w4, s7
 ; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #680] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #672] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #664] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #656] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #648] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #640] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #632] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #624] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #616] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #608] // 8-byte Reload
-; CHECK-NEXT:    scvtf s7, w16
-; CHECK-NEXT:    fmadd s7, s6, s3, s7
-; CHECK-NEXT:    fcvtzs w4, s7
-; CHECK-NEXT:    csel w16, w4, w16, eq
-; CHECK-NEXT:    bics xzr, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #600] // 8-byte Reload
+; CHECK-NEXT:    bics xzr, x11, x3
 ; CHECK-NEXT:    scvtf s7, w16
 ; CHECK-NEXT:    fmadd s7, s6, s3, s7
 ; CHECK-NEXT:    fcvtzs w4, s7
@@ -1422,15 +1422,16 @@ define dso_local i32 @value(i64 noundef %b1, i64 noundef %b2) {
 ; CHECK-NEXT:    fcvtzs w4, s7
 ; CHECK-NEXT:    csel w8, w4, w16, eq
 ; CHECK-NEXT:    bic x4, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #592] // 8-byte Reload
 ; CHECK-NEXT:    scvtf s7, w8
 ; CHECK-NEXT:    orr x14, x4, x14
+; CHECK-NEXT:    add x4, sp, #584
 ; CHECK-NEXT:    cmp x14, #0
+; CHECK-NEXT:    ldp x9, x11, [x4] // 16-byte Folded Reload
+; CHECK-NEXT:    add x4, sp, #568
 ; CHECK-NEXT:    fmadd s7, s6, s4, s7
 ; CHECK-NEXT:    fcvtzs w16, s7
 ; CHECK-NEXT:    csel w8, w16, w8, eq
-; CHECK-NEXT:    bic x16, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #584] // 8-byte Reload
+; CHECK-NEXT:    bic x16, x11, x3
 ; CHECK-NEXT:    scvtf s7, w8
 ; CHECK-NEXT:    orr x13, x16, x13
 ; CHECK-NEXT:    cmp x13, #0
@@ -1438,29 +1439,29 @@ define dso_local i32 @value(i64 noundef %b1, i64 noundef %b2) {
 ; CHECK-NEXT:    fcvtzs w14, s7
 ; CHECK-NEXT:    csel w8, w14, w8, eq
 ; CHECK-NEXT:    bic x14, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #576] // 8-byte Reload
 ; CHECK-NEXT:    scvtf s7, w8
 ; CHECK-NEXT:    orr x14, x14, x15
 ; CHECK-NEXT:    cmp x14, #0
-; CHECK-NEXT:    bic x14, x9, x3
-; CHECK-NEXT:    ldr x9, [sp, #568] // 8-byte Reload
-; CHECK-NEXT:    orr x14, x14, x6
+; CHECK-NEXT:    ldp x9, x11, [x4] // 16-byte Folded Reload
 ; CHECK-NEXT:    fmadd s7, s6, s4, s7
+; CHECK-NEXT:    bic x14, x11, x3
+; CHECK-NEXT:    orr x14, x14, x6
 ; CHECK-NEXT:    fcvtzs w13, s7
 ; CHECK-NEXT:    csel w8, w13, w8, eq
 ; CHECK-NEXT:    cmp x14, #0
 ; CHECK-NEXT:    bic x14, x9, x3
 ; CHECK-NEXT:    scvtf s7, w8
 ; CHECK-NEXT:    orr x14, x14, x1
-; CHECK-NEXT:    ldr x9, [sp, #560] // 8-byte Reload
+; CHECK-NEXT:    add x1, sp, #552
+; CHECK-NEXT:    ldp x9, x11, [x1] // 16-byte Folded Reload
 ; CHECK-NEXT:    fmadd s7, s6, s4, s7
 ; CHECK-NEXT:    fcvtzs w13, s7
 ; CHECK-NEXT:    csel w8, w13, w8, eq
 ; CHECK-NEXT:    cmp x14, #0
-; CHECK-NEXT:    bic x14, x9, x3
+; CHECK-NEXT:    bic x14, x11, x3
 ; CHECK-NEXT:    scvtf s7, w8
 ; CHECK-NEXT:    orr x14, x14, x0
-; CHECK-NEXT:    ldr x9, [sp, #552] // 8-byte Reload
+; CHECK-NEXT:    add x0, sp, #536
 ; CHECK-NEXT:    fmadd s7, s6, s4, s7
 ; CHECK-NEXT:    fcvtzs w13, s7
 ; CHECK-NEXT:    csel w8, w13, w8, eq
@@ -1468,15 +1469,15 @@ define dso_local i32 @value(i64 noundef %b1, i64 noundef %b2) {
 ; CHECK-NEXT:    bic x14, x9, x3
 ; CHECK-NEXT:    scvtf s7, w8
 ; CHECK-NEXT:    orr x14, x14, x7
-; CHECK-NEXT:    ldr x9, [sp, #544] // 8-byte Reload
+; CHECK-NEXT:    ldp x9, x11, [x0] // 16-byte Folded Reload
+; CHECK-NEXT:    add x0, sp, #520
 ; CHECK-NEXT:    fmadd s7, s6, s4, s7
 ; CHECK-NEXT:    fcvtzs w13, s7
 ; CHECK-NEXT:    csel w8, w13, w8, eq
 ; CHECK-NEXT:    cmp x14, #0
-; CHECK-NEXT:    bic x14, x9, x3
+; CHECK-NEXT:    bic x14, x11, x3
 ; CHECK-NEXT:    scvtf s7, w8
 ; CHECK-NEXT:    orr x14, x14, x19
-; CHECK-NEXT:    ldr x9, [sp, #536] // 8-byte Reload
 ; CHECK-NEXT:    fmadd s7, s6, s4, s7
 ; CHECK-NEXT:    fcvtzs w13, s7
 ; CHECK-NEXT:    csel w8, w13, w8, eq
@@ -1484,15 +1485,15 @@ define dso_local i32 @value(i64 noundef %b1, i64 noundef %b2) {
 ; CHECK-NEXT:    bic x14, x9, x3
 ; CHECK-NEXT:    scvtf s7, w8
 ; CHECK-NEXT:    orr x14, x14, x20
-; CHECK-NEXT:    ldr x9, [sp, #528] // 8-byte Reload
+; CHECK-NEXT:    ldp x9, x11, [x0] // 16-byte Folded Reload
+; CHECK-NEXT:    add x0, sp, #1704
 ; CHECK-NEXT:    fmadd s7, s6, s4, s7
 ; CHECK-NEXT:    fcvtzs w13, s7
 ; CHECK-NEXT:    csel w8, w13, w8, eq
 ; CHECK-NEXT:    cmp x14, #0
-; CHECK-NEXT:    bic x14, x9, x3
+; CHECK-NEXT:    bic x14, x11, x3
 ; CHECK-NEXT:    scvtf s7, w8
 ; CHECK-NEXT:    orr x14, x14, x21
-; CHECK-NEXT:    ldr x9, [sp, #520] // 8-byte Reload
 ; CHECK-NEXT:    fmadd s7, s6, s4, s7
 ; CHECK-NEXT:    fcvtzs w13, s7
 ; CHECK-NEXT:    csel w8, w13, w8, eq
@@ -1843,8 +1844,8 @@ define dso_local i32 @value(i64 noundef %b1, i64 noundef %b2) {
 ; CHECK-NEXT:    fcvtzs w10, s7
 ; CHECK-NEXT:    csel w8, w10, w8, eq
 ; CHECK-NEXT:    bics xzr, x13, x3
-; CHECK-NEXT:    ldr x13, [sp, #1712] // 8-byte Reload
 ; CHECK-NEXT:    scvtf s7, w8
+; CHECK-NEXT:    ldp x13, x14, [x0] // 16-byte Folded Reload
 ; CHECK-NEXT:    fmadd s7, s6, s4, s7
 ; CHECK-NEXT:    fcvtzs w10, s7
 ; CHECK-NEXT:    csel w8, w10, w8, eq
@@ -1887,8 +1888,7 @@ define dso_local i32 @value(i64 noundef %b1, i64 noundef %b2) {
 ; CHECK-NEXT:    fmadd s7, s6, s4, s7
 ; CHECK-NEXT:    fcvtzs w10, s7
 ; CHECK-NEXT:    csel w8, w10, w8, eq
-; CHECK-NEXT:    bics xzr, x13, x3
-; CHECK-NEXT:    ldr x13, [sp, #1704] // 8-byte Reload
+; CHECK-NEXT:    bics xzr, x14, x3
 ; CHECK-NEXT:    scvtf s7, w8
 ; CHECK-NEXT:    fmadd s7, s6, s4, s7
 ; CHECK-NEXT:    fcvtzs w10, s7
